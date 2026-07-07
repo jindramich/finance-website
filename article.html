@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASML: The Only Toll Booth on the Road to Angstrom-Era Computing — JindraMich</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f1f0ee;--dark:#161616;--ink:#1a1a1a;--ink-soft:#4a4a48;
+  --ink-mute:#8a8a86;--line:#dedddb;
+  --up:#1e7a52;--down:#b03434;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Hanken Grotesk",Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17.5px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  padding-top:65px}
+a{color:inherit;text-decoration:none}
+
+/* header scrolls away with the page — not pinned */
+header{position:absolute;top:0;left:0;right:0;z-index:50}
+.shell{position:relative;background:transparent}
+.mast{position:relative;max-width:1240px;margin:0 auto;
+  padding:0 36px;height:64px;
+  display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:24px;color:#0a0a0a}
+nav{display:flex;gap:36px;font-size:13.5px;font-weight:800;
+  letter-spacing:.18em;text-transform:uppercase;color:#161616}
+nav a{transition:color .2s}
+nav a:hover{color:#000;text-decoration:underline;
+  text-underline-offset:7px;text-decoration-thickness:1.5px}
+
+.head{max-width:1240px;margin:0 auto;padding:88px 40px 56px;
+  display:grid;grid-template-columns:1.6fr 1fr;gap:72px;align-items:start}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink-mute);margin-bottom:24px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.2vw,54px);
+  line-height:1.12;letter-spacing:-.008em;margin-bottom:22px}
+.byline{font-size:14.5px;color:var(--ink-mute)}
+.byline b{color:var(--ink-soft);font-weight:600}
+
+.factbox{border:1px solid var(--line);background:#ecebe8;padding:30px}
+.fb-title{font-size:12px;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink-mute);margin-bottom:18px}
+.fb-rating{display:flex;align-items:baseline;gap:16px;margin-bottom:18px}
+.chip{padding:5px 14px;border:1px solid var(--up);color:var(--up);
+  border-radius:100px;font-size:13px;font-weight:600;letter-spacing:.12em}
+.fb-pt{font-size:26px;font-weight:600}
+.fb-pt span{font-size:14px;color:var(--up);margin-left:8px;font-weight:500}
+.fb-row{display:flex;justify-content:space-between;padding:10px 0;
+  border-top:1px solid var(--line);font-size:14.5px}
+.fb-row span:first-child{color:var(--ink-mute)}
+
+article{max-width:740px;margin:0 auto;padding:32px 40px 60px}
+article p{margin-bottom:26px;color:#111}
+h2{font-family:var(--serif);font-weight:500;font-size:29px;
+  margin:52px 0 18px;color:var(--ink);letter-spacing:-.005em}
+.pull{margin:44px 0;padding:0 0 0 30px;border-left:2px solid var(--ink);
+  font-family:var(--serif);font-size:25px;line-height:1.45;font-style:italic}
+
+.figure{border:1px solid var(--line);background:#ecebe8;padding:28px;margin:44px 0}
+.fig-title{font-size:12.5px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;margin-bottom:4px}
+.fig-sub{font-size:12px;color:var(--ink-mute);margin-bottom:20px;letter-spacing:.06em}
+svg text{font-family:var(--sans)}
+.fig-note{font-size:14px;color:var(--ink-mute);margin-top:14px;line-height:1.55;margin-bottom:0!important}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}
+th{text-align:left;font-weight:600;color:var(--ink-mute);font-size:11.5px;
+  letter-spacing:.14em;text-transform:uppercase;padding:10px 12px;
+  border-bottom:1px solid #c9c8c4}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--ink-soft)}
+td:first-child{color:var(--ink)}
+tr.hl td{background:#e4e3df;color:var(--ink);font-weight:500}
+.num-r{text-align:right}th.num-r{text-align:right}
+
+.kill{border:1px solid #cdb3b3;background:#efe8e6;padding:30px;margin:48px 0}
+.kill .fb-title{color:var(--down)}
+.kill-item{display:flex;gap:18px;padding:13px 0;border-top:1px solid #ddc9c9}
+.kill-item .num{font-weight:600;color:var(--down);font-size:13.5px;padding-top:3px}
+.kill-item p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+.kill-item b{color:var(--ink);font-weight:600}
+
+.backline{max-width:740px;margin:0 auto;padding:0 40px 100px}
+.backline a{font-size:15.5px;font-weight:500;border-bottom:1px solid var(--line);
+  transition:.2s}
+.backline a:hover{border-color:var(--ink)}
+
+footer{border-top:1px solid var(--line)}
+.foot{max-width:1240px;margin:0 auto;padding:56px 40px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:40px;flex-wrap:wrap}
+.foot .logo{color:var(--ink);font-size:19px}
+.foot-note{font-size:13.5px;color:var(--ink-mute);max-width:58ch;line-height:1.6}
+.foot a.mail{font-size:15.5px;border-bottom:1px solid var(--line);transition:.2s}
+.foot a.mail:hover{border-color:var(--ink)}
+
+/* keep content above the scroll-line backdrop */
+.rpt-head,article,.backline,footer{position:relative;z-index:1}
+
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+@media(max-width:900px){
+  .mast{padding:0 24px}
+  .head{grid-template-columns:1fr;gap:40px;padding:56px 24px 32px}
+  article{padding:24px 24px 48px}
+  .backline{padding:0 24px 72px}
+  nav{gap:20px;font-size:14.5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="shell">
+    <div class="mast">
+      <a class="logo" href="index.html">JindraMich</a>
+      <nav>
+        <a href="index.html#profile">Profile</a>
+        <a href="research.html">Research</a>
+        <a href="mailto:michael8jindra@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="head">
+  <div>
+    <div class="eyebrow">Research Paper · Semiconductors</div>
+    <h1>ASML: The Only Toll Booth on the Road to Angstrom-Era Computing</h1>
+    <p class="byline"><b>Michael Jindra</b> · June 28, 2026 · 14 min read</p>
+  </div>
+  <div class="factbox">
+    <div class="fb-title">Summary View</div>
+    <div class="fb-rating"><span class="chip">BUY</span>
+      <span class="fb-pt">€1,120<span>+31%</span></span></div>
+    <div class="fb-row"><span>Ticker</span><span>ASML.AS / ASML</span></div>
+    <div class="fb-row"><span>Price (28 Jun)</span><span>€854.20</span></div>
+    <div class="fb-row"><span>Market cap</span><span>€336B</span></div>
+    <div class="fb-row"><span>Fwd P/E</span><span>28.4×</span></div>
+    <div class="fb-row"><span>Horizon</span><span>24 months</span></div>
+  </div>
+</div>
+
+<article>
+
+  <p>Every chip more advanced than a microwave controller passes, at some point in
+  its life, through a machine built in Veldhoven, the Netherlands. There is no
+  second source. There is no domestic substitute program that has come within a
+  decade of replicating it. ASML's extreme ultraviolet lithography systems are the
+  single hardest manufactured object on earth — 100,000 parts, a light source that
+  fires tin droplets 50,000 times per second, and mirrors polished so flat that if
+  one were scaled to the size of Germany, its largest bump would be less than a
+  millimeter high.</p>
+
+  <p>The market knows all of this. ASML's monopoly is arguably the most
+  well-documented moat in public equities. And yet I believe the stock remains
+  meaningfully mispriced — not because investors doubt the moat, but because they
+  persist in valuing ASML as a cyclical equipment vendor when it is quietly
+  becoming a royalty on computation itself.</p>
+
+  <h2>The thesis in one paragraph</h2>
+
+  <p>Semiconductor capital intensity is rising structurally, not cyclically. Each
+  node transition shifts more of the industry's total capex toward lithography,
+  and within lithography, toward ASML's most expensive tools. High-NA EUV systems
+  sell for roughly €350 million each — more than twice the price of the prior
+  generation — and every leading-edge manufacturer has now committed to them.
+  ASML's revenue per wafer of leading-edge capacity is going up even when unit
+  volumes stall. That is the definition of pricing power, and it is not in the
+  multiple.</p>
+
+  <div class="pull">The market keeps grading ASML on the semiconductor cycle.
+  The business has quietly stopped taking that test.</div>
+
+  <h2>What the backlog actually says</h2>
+
+  <p>The €38 billion order backlog is usually cited as evidence of demand. I
+  think its composition matters more than its size. Over 60% is now EUV and
+  High-NA — up from roughly 40% three years ago. The mix shift means backlog
+  conversion carries structurally higher gross margin: EUV tools carry margins
+  several points above the corporate average, and service contracts attached to
+  each installed system compound for the tool's 20+ year working life.</p>
+
+  <p>The installed-base business is the underappreciated engine. Service and
+  upgrades already generate roughly a quarter of revenue at margins that rival
+  the best software companies, and this revenue is contractual, recurring, and
+  entirely insensitive to the memory cycle. Every system ASML ships today is an
+  annuity it collects on for two decades.</p>
+
+  <div class="figure">
+    <div class="fig-title">Revenue Mix Shift — Systems vs. Installed Base</div>
+    <div class="fig-sub">€B REVENUE · 2022–2028E</div>
+    <svg viewBox="0 0 520 250" width="100%" role="img" aria-label="ASML revenue mix systems versus installed base">
+      <g stroke="#d5d4d1" stroke-width="1">
+        <line x1="46" y1="30" x2="500" y2="30"/><line x1="46" y1="85" x2="500" y2="85"/>
+        <line x1="46" y1="140" x2="500" y2="140"/><line x1="46" y1="195" x2="500" y2="195"/>
+      </g>
+      <g>
+        <rect x="66"  y="121" width="40" height="74" fill="#1a1a1a" opacity=".85"/>
+        <rect x="66"  y="99"  width="40" height="22" fill="#1e7a52" opacity=".8"/>
+        <rect x="133" y="112" width="40" height="83" fill="#1a1a1a" opacity=".85"/>
+        <rect x="133" y="86"  width="40" height="26" fill="#1e7a52" opacity=".8"/>
+        <rect x="200" y="118" width="40" height="77" fill="#1a1a1a" opacity=".85"/>
+        <rect x="200" y="88"  width="40" height="30" fill="#1e7a52" opacity=".8"/>
+        <rect x="267" y="103" width="40" height="92" fill="#1a1a1a" opacity=".85"/>
+        <rect x="267" y="68"  width="40" height="35" fill="#1e7a52" opacity=".8"/>
+        <rect x="334" y="90"  width="40" height="105" fill="#1a1a1a" opacity=".85"/>
+        <rect x="334" y="50"  width="40" height="40" fill="#1e7a52" opacity=".8"/>
+        <rect x="401" y="78"  width="40" height="117" fill="#1a1a1a" opacity=".45"/>
+        <rect x="401" y="32"  width="40" height="46" fill="#1e7a52" opacity=".45"/>
+      </g>
+      <g fill="#8a8a86" font-size="11" text-anchor="middle">
+        <text x="86" y="215">'22</text><text x="153" y="215">'23</text>
+        <text x="220" y="215">'24</text><text x="287" y="215">'25</text>
+        <text x="354" y="215">'26E</text><text x="421" y="215">'27E</text>
+      </g>
+      <g font-size="11">
+        <rect x="66" y="232" width="10" height="10" fill="#1a1a1a" opacity=".85"/>
+        <text x="82" y="241" fill="#8a8a86">SYSTEMS</text>
+        <rect x="160" y="232" width="10" height="10" fill="#1e7a52" opacity=".8"/>
+        <text x="176" y="241" fill="#8a8a86">INSTALLED BASE / SERVICE</text>
+      </g>
+    </svg>
+    <p class="fig-note">Installed-base revenue compounds independently of the equipment
+    cycle. By 2028 I estimate it alone exceeds ASML's entire 2020 revenue. Estimates mine.</p>
+  </div>
+
+  <h2>Valuation: what you pay, what you get</h2>
+
+  <p>My €1,120 target is built from a 2028 EPS estimate of €38.50, a 29× multiple
+  — in line with its 5-year median, no rerating assumed — and net cash. The bull
+  case does not require multiple expansion; it requires only that the backlog
+  converts and service revenue keeps compounding at its current 15% rate.</p>
+
+  <div class="figure">
+    <div class="fig-title">Scenario Analysis</div>
+    <div class="fig-sub">24-MONTH PRICE TARGETS</div>
+    <table>
+      <tr><th>Scenario</th><th>2028E EPS</th><th>Multiple</th><th class="num-r">Target</th><th class="num-r">Return</th></tr>
+      <tr><td>Bear — China restrictions widen, memory slump</td><td>€29.10</td><td>24×</td><td class="num-r">€720</td><td class="num-r" style="color:#b03434">−16%</td></tr>
+      <tr class="hl"><td>Base — backlog converts, service compounds</td><td>€38.50</td><td>29×</td><td class="num-r">€1,120</td><td class="num-r" style="color:#1e7a52">+31%</td></tr>
+      <tr><td>Bull — High-NA adoption accelerates into 2027</td><td>€43.20</td><td>32×</td><td class="num-r">€1,390</td><td class="num-r" style="color:#1e7a52">+63%</td></tr>
+    </table>
+    <p class="fig-note">Probability-weighted (25/55/20): €1,076, +26%. The skew is the
+    point: the bear case costs 16%, the bull case pays 63%.</p>
+  </div>
+
+  <h2>How this thesis dies</h2>
+
+  <p>The kill criteria are pre-registered. If any of the following occur, I exit —
+  regardless of price, narrative, or sunk conviction.</p>
+
+  <div class="kill">
+    <div class="fb-title">Kill Criteria — Decided in Advance</div>
+    <div class="kill-item"><span class="num">K1</span>
+      <p><b>High-NA slips.</b> If cumulative High-NA shipments fall below 20 units
+      by end-2027, the ASP-growth leg of the thesis is broken.</p></div>
+    <div class="kill-item"><span class="num">K2</span>
+      <p><b>Service margin erodes.</b> Two consecutive quarters of installed-base
+      gross margin below 48% signals pricing pressure where I assume none exists.</p></div>
+    <div class="kill-item"><span class="num">K3</span>
+      <p><b>A credible EUV challenger.</b> Any working demonstration of a
+      non-ASML EUV source at a customer site — from any country, at any throughput —
+      collapses the terminal-value assumption. Monitored quarterly.</p></div>
+  </div>
+
+  <h2>Bottom line</h2>
+
+  <p>ASML is the rare monopoly whose pricing power is still accelerating twenty
+  years after it was first identified. The market pays 28× next year's earnings
+  for it — the same multiple it pays for companies with real competitors. I am a
+  buyer up to €900, with a €1,120 target and pre-registered exits. The toll booth
+  is open, and traffic is only going up.</p>
+
+</article>
+
+<div class="backline"><a href="research.html">← All Research Papers</a></div>
+
+<footer>
+  <div class="foot">
+    <a class="logo" href="index.html">JindraMich</a>
+    <p class="foot-note">Sample paper for illustration. Nothing on this site is
+    investment advice or a recommendation to buy or sell any security.
+    © 2026 Michael Jindra.</p>
+    <a class="mail" href="mailto:michael8jindra@gmail.com">michael8jindra@gmail.com</a>
+  </div>
+</footer>
+
+<svg id="scroll-line" aria-hidden="true"
+     style="position: fixed; inset: 0; width: 100vw; height: 100vh;
+            z-index: 0; pointer-events: none; display: block;">
+  <path id="scroll-line-path" fill="none" stroke="#1a1a1a" stroke-width="2"
+        stroke-linejoin="round" stroke-linecap="round" opacity="0.14"></path>
+  <circle id="scroll-line-dot" r="5" fill="#000" opacity="1"></circle>
+</svg>
+
+<script>
+(function () {
+  // ---- tweakables ----
+  var OPACITY = 0.14;   // line opacity
+  var SEED    = 1337;   // change for a different wiggle pattern
+  var SMOOTH  = 0.07;   // how lazily the line follows scroll
+  // --------------------
+
+  var s = SEED;
+  function rnd() {
+    s |= 0; s = (s + 0x6D2B79F5) | 0;
+    var t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  var KEY = [
+    [0.00, 0.88], [0.10, 0.74], [0.18, 0.62], [0.24, 0.70], [0.32, 0.50],
+    [0.38, 0.60], [0.46, 0.40], [0.52, 0.48], [0.60, 0.30], [0.66, 0.40],
+    [0.72, 0.28], [0.78, 0.30],
+    [0.84, 0.281], [0.90, 0.223], [0.95, 0.145], [1.00, 0.040]
+  ];
+  function trend(x) {
+    for (var i = 1; i < KEY.length; i++) {
+      if (x <= KEY[i][0]) {
+        var a = KEY[i - 1], b = KEY[i];
+        return a[1] + (b[1] - a[1]) * ((x - a[0]) / (b[0] - a[0]));
+      }
+    }
+    return KEY[KEY.length - 1][1];
+  }
+
+  var N = 240, PTS = [], y = 0.88;
+  for (var i = 0; i <= N; i++) {
+    var x = i / N;
+    var calm = x > 0.80 ? 0.45 : 1;
+    y += (trend(x) - y) * 0.30;
+    y += (rnd() - 0.5) * 0.055 * calm;
+    if (rnd() < 0.05) y += (rnd() - 0.45) * 0.09 * calm;
+    y = Math.min(0.97, Math.max(0.02, y));
+    PTS.push([x, y]);
+  }
+  PTS[0] = [0, 0.88];
+  PTS[N][1] = Math.min(PTS[N][1], 0.05);
+
+  var path = document.getElementById('scroll-line-path');
+  var dot  = document.getElementById('scroll-line-dot');
+  var target = 0, shown = 0, vw = 0, vh = 0;
+
+  function measure() { vw = window.innerWidth; vh = window.innerHeight; }
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    target = Math.min(1, Math.max(0, window.scrollY / max));
+  }
+
+  function draw(u) {
+    var px = function (x) { return x * vw; };
+    var py = function (yy) { return vh * (0.08 + yy * 0.84); };
+    var d = '', head = [px(PTS[0][0]), py(PTS[0][1])];
+    var slope = PTS[1][1] - PTS[0][1];
+    for (var i = 0; i < PTS.length; i++) {
+      var x = PTS[i][0], yy = PTS[i][1];
+      if (x >= u && i > 0) {
+        var xa = PTS[i - 1][0], ya = PTS[i - 1][1];
+        var f = (u - xa) / ((x - xa) || 1);
+        head = [px(xa + (x - xa) * f), py(ya + (yy - ya) * f)];
+        slope = yy - ya;
+        break;
+      }
+      head = [px(x), py(yy)];
+      if (i > 0) slope = yy - PTS[i - 1][1];
+      d += (i ? 'L' : 'M') + head[0].toFixed(1) + ' ' + head[1].toFixed(1);
+    }
+    d += (d ? 'L' : 'M') + head[0].toFixed(1) + ' ' + head[1].toFixed(1);
+    path.setAttribute('d', d);
+    path.setAttribute('opacity', OPACITY);
+    dot.setAttribute('cx', head[0].toFixed(1));
+    dot.setAttribute('cy', head[1].toFixed(1));
+    dot.setAttribute('fill', '#1e7a52');
+    dot.setAttribute('opacity', 1);
+  }
+
+  function tick() {
+    shown += (target - shown) * SMOOTH;
+    draw(shown);
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', measure);
+  measure(); onScroll();
+  requestAnimationFrame(tick);
+})();
+
+</script>
+
+</body>
+</html>
